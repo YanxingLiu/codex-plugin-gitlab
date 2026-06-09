@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GitLab">
+  <rect width="64" height="64" rx="12" fill="#FC6D26"/>
+  <path d="M18 11 11 32l21 19 21-19-7-21-8 15H26L18 11Z" fill="#FCA326"/>
+  <path d="M26 26h12L32 51 26 26Z" fill="#E24329"/>
+  <path d="M11 32h15l6 19L11 32Zm42 0H38l-6 19 21-19Z" fill="#FC6D26"/>
+</svg>

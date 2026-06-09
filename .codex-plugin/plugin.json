@@ -1,0 +1,44 @@
+{
+  "name": "gitlab",
+  "version": "0.1.0",
+  "description": "Triage GitLab repositories, merge requests, issues, CI pipelines, and publish flows through a glab-first local workflow.",
+  "author": {
+    "name": "YanxingLiu",
+    "url": "https://github.com/YanxingLiu"
+  },
+  "homepage": "https://github.com/YanxingLiu/codex-plugin-gitlab",
+  "repository": "https://github.com/YanxingLiu/codex-plugin-gitlab",
+  "license": "MIT",
+  "keywords": [
+    "gitlab",
+    "merge-request",
+    "code-review",
+    "issues",
+    "ci",
+    "pipelines"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "GitLab",
+    "shortDescription": "Triage MRs, issues, CI, and publish flows",
+    "longDescription": "Use GitLab to inspect repositories, summarize issues and merge requests, address MR discussion feedback, debug failing CI pipelines, and publish local branches as draft merge requests through local git plus the authenticated glab CLI.",
+    "developerName": "YanxingLiu",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://gitlab.com/",
+    "privacyPolicyURL": "https://about.gitlab.com/privacy/",
+    "termsOfServiceURL": "https://about.gitlab.com/terms/",
+    "defaultPrompt": [
+      "Summarize the GitLab MR for this branch.",
+      "Debug the failing GitLab pipeline.",
+      "Publish these changes as a draft MR."
+    ],
+    "brandColor": "#FC6D26",
+    "composerIcon": "./assets/gitlab-small.svg",
+    "logo": "./assets/gitlab.svg",
+    "screenshots": []
+  }
+}

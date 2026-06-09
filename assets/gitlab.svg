@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GitLab">
+  <rect width="512" height="512" rx="80" fill="#1F1F1F"/>
+  <path d="M142 82 82 256l174 156 174-156-60-174-70 132h-88L142 82Z" fill="#FCA326"/>
+  <path d="M212 214h88l-44 198-44-198Z" fill="#E24329"/>
+  <path d="M82 256h130l44 156L82 256Zm348 0H300l-44 156 174-156Z" fill="#FC6D26"/>
+  <path d="M142 82 212 214H82l60-132Zm228 0 60 174H300l70-174Z" fill="#FC6D26"/>
+</svg>
