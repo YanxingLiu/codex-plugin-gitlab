@@ -14,16 +14,46 @@ This plugin is intentionally `glab`-first. It uses the authenticated GitLab CLI 
 ## Requirements
 
 - Codex with local plugin support.
-- GitLab CLI:
+- GitLab CLI `glab`.
+- A `glab` login for the GitLab host used by your repository.
+
+Install and authenticate `glab`:
 
 ```bash
 brew install glab
 glab auth login
+glab auth status
 ```
 
-For self-hosted GitLab, authenticate against the same host used by your repository remote.
+For self-hosted GitLab, authenticate against the same host used by your repository remote:
 
-## Install Locally
+```bash
+glab auth login --hostname gitlab.example.com
+glab auth status --hostname gitlab.example.com
+```
+
+This plugin does not use a GitLab MCP server or a Codex connector. It uses your local `glab` credentials and local `git` checkout.
+
+## Installation
+
+Recommended install from GitHub:
+
+```bash
+codex plugin marketplace add YanxingLiu/codex-plugin-gitlab --ref main
+codex plugin add gitlab@codex-plugin-gitlab
+```
+
+Start a new Codex thread after installation so the GitLab skills are loaded.
+
+Verify installation:
+
+```bash
+codex plugin list
+```
+
+You should see `gitlab@codex-plugin-gitlab` as `installed, enabled`.
+
+## Local Development Install
 
 Clone the repository into a plugin folder named `gitlab`, because Codex plugin folder names must match the manifest name:
 
@@ -64,6 +94,45 @@ codex plugin add gitlab@personal
 ```
 
 Start a new Codex thread after installing so the new skills are loaded.
+
+## Usage
+
+Use the plugin from inside a local GitLab repository checkout, or provide a GitLab project URL / MR URL / issue URL explicitly. The plugin will use local `git` plus authenticated `glab`.
+
+Common prompts:
+
+```text
+Summarize the GitLab MR for this branch.
+```
+
+```text
+Address unresolved review comments on MR !123.
+```
+
+```text
+Debug the failing GitLab pipeline for this branch.
+```
+
+```text
+Publish these changes as a draft GitLab merge request.
+```
+
+The bundled skills are:
+
+- `gitlab`: General repository, issue, merge request, diff, and pipeline triage.
+- `gl-address-comments`: Read unresolved merge request discussions and implement selected fixes.
+- `gl-fix-ci`: Inspect failing pipelines and job traces before changing code.
+- `gl-publish`: Commit, push, and open a draft merge request through `glab`.
+
+Before using the plugin in a repository, confirm `glab` can see the right GitLab host:
+
+```bash
+git remote -v
+glab auth status
+glab repo view
+```
+
+For write workflows, ask explicitly. The skills do not push, comment, resolve discussions, retry jobs, cancel jobs, approve, merge, or create merge requests unless requested.
 
 ## Helper Scripts
 

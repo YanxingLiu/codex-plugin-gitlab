@@ -1,0 +1,20 @@
+{
+  "name": "codex-plugin-gitlab",
+  "interface": {
+    "displayName": "Codex Plugin GitLab"
+  },
+  "plugins": [
+    {
+      "name": "gitlab",
+      "source": {
+        "source": "local",
+        "path": "./plugins/gitlab"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
